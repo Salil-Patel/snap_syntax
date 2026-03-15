@@ -1,0 +1,214 @@
+/* RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    font-family: 'Arial Black', sans-serif;
+    color: white;
+    /* Prevent scroll until animation is done (7 seconds) */
+    overflow: hidden;
+    animation: unlock-scroll 0.1s forwards 7.5s;
+}
+
+@keyframes unlock-scroll {
+    to {
+        overflow-y: auto;
+    }
+}
+
+/* 1. MOUSE TRACKING SENSORS (Only for Hero Section) */
+.sensor {
+    position: fixed;
+    z-index: 100;
+    width: 50%;
+    height: 50%;
+}
+
+.s-top {
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.s-bottom {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+.s-left {
+    top: 0;
+    left: 0;
+    height: 100%;
+}
+
+.s-right {
+    top: 0;
+    right: 0;
+    height: 100%;
+}
+
+.main-wrapper {
+    transition: transform 0.5s ease-out;
+}
+
+.s-top:hover~.page-scroll-container .main-wrapper {
+    transform: translateY(-20px);
+}
+
+.s-bottom:hover~.page-scroll-container .main-wrapper {
+    transform: translateY(20px);
+}
+
+.s-left:hover~.page-scroll-container .main-wrapper {
+    transform: translateX(-20px);
+}
+
+.s-right:hover~.page-scroll-container .main-wrapper {
+    transform: translateX(20px);
+}
+
+/* 2. HERO SECTION */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.pop-box {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    background: #fff;
+    border: 10px solid purple;
+    z-index: 1;
+    overflow: visible;
+    animation: box-master-move 7s forwards ease-in-out;
+}
+
+/* 3. KAMUI TEXT SETTINGS */
+.border-text {
+    position: absolute;
+    left: -2.35ch;
+    /* Aligns 'M' to the purple border line */
+    top: 50%;
+    transform: translateY(-50%);
+    color: purple;
+    font-size: 32px;
+    z-index: -1;
+    /* Behind the purple line */
+    white-space: nowrap;
+    animation: text-to-corner 7s forwards ease-in-out;
+}
+
+.temple-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 4. OPENING ANIMATION SEQUENCE */
+@keyframes box-master-move {
+    0% {
+        transform: scale(1);
+        width: 350px;
+        height: 350px;
+        border-width: 10px;
+    }
+
+    10% {
+        transform: translate(-100px, 0);
+    }
+
+    25% {
+        transform: translate(100px, 0);
+    }
+
+    40% {
+        transform: translate(0, -100px);
+    }
+
+    55% {
+        transform: translate(0, 100px);
+    }
+
+    70% {
+        transform: translate(0, 0);
+        width: 350px;
+        height: 350px;
+        border-width: 10px;
+    }
+
+    100% {
+        width: 100vw;
+        height: 100vh;
+        border-width: 0px;
+    }
+}
+
+@keyframes text-to-corner {
+
+    0%,
+    70% {
+        left: -2.35ch;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: -1;
+    }
+
+    100% {
+        left: 40px;
+        top: 40px;
+        transform: translateY(0);
+        font-size: 50px;
+        z-index: 10;
+        color: purple;
+    }
+}
+
+/* 5. GALLERY SECTION (Scrolling Content) */
+.gallery-section {
+    padding: 80px 20px;
+    background-color: #fff;
+    color: #000;
+    text-align: center;
+}
+
+.gallery-section h2 {
+    font-size: 40px;
+    margin-bottom: 40px;
+    color: purple;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border: 5px solid purple;
+    transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.05);
+}
+
+footer {
+    margin-top: 100px;
+    padding: 40px;
+    font-size: 14px;
+    color: #666;
+}
